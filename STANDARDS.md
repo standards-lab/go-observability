@@ -12,4 +12,5 @@ The judgement calls the standards-reviewer applies to go-observability, beyond w
 - `architecture/standards/go-elemental/principles/construction-and-execution.md`: `observability` and `otlp`.
 - `architecture/principles/service-tiers.md`: the `observability` package and the `otlp` exporters.
 - `architecture/principles/context-architecture.md`: the README and each `doc.go`.
+- `architecture/principles/agent-separation.md`: the agent area in `.agent/`, the agent profile in `mise.agent.toml`, and `MISE_ENV=agent` in the Claude settings' `env`.
 - `architecture/principles/comments.md`: every comment.

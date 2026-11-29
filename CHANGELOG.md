@@ -7,6 +7,23 @@ module only; the `otlp` sub-module keeps its own.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** The `go-core` requirement is v0.14.0, which pulls go-core's v0.13.0 break into an
+  importer's build: `EventKind.Raise` takes a trailing `event.RaiseOptions`, and a raise with no
+  extension attributes passes `event.RaiseOptions{}`. This module's code is unchanged; it does not
+  raise events.
+- The root package's unit tests sit in `test/` as an external test package. No exported API
+  changes.
+- The repository's check runs as step scripts in `scripts/check/` (`go.sh`, `lints.sh`), which
+  `mise run check` runs in turn.
+- Agent tasks live in `.agent/mise-tasks/`, loaded only by the `agent` profile (`mise.agent.toml`,
+  under `MISE_ENV=agent`): one task per check step, and `test`, `vet`, and `lint`. The inline
+  `build`, `test`, `vet`, and `lint` tasks are removed; a person's other tasks are unchanged.
+- `mise run currency` and `mise run upgrade` run the shared `scripts/currency.sh`, the script
+  go-core's and go-database's run; `upgrade` now also moves the action pins, and a pin named in
+  `mise.toml`'s `HOLDS` list is reported as held and never moved.
+
 ## [v0.4.0] - 2026-11-11
 
 ### Changed
