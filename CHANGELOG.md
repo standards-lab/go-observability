@@ -7,6 +7,13 @@ module only; the `otlp` sub-module keeps its own.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** The `go-core` requirement is v0.14.0, which pulls go-core's v0.13.0 break into an
+  importer's build: `EventKind.Raise` takes a trailing `event.RaiseOptions`, and a raise with no
+  extension attributes passes `event.RaiseOptions{}`. This module's code is unchanged; it does not
+  raise events.
+
 ## [v0.4.0] - 2026-11-11
 
 ### Changed
