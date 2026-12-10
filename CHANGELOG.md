@@ -7,6 +7,8 @@ module only; the `otlp` sub-module keeps its own.
 
 ## [Unreleased]
 
+## [v0.5.0] - 2026-12-10
+
 ### Changed
 
 - **Breaking:** The `otelhttp` requirement is v0.73.0 (was v0.72.0), and `NewMiddleware` follows
@@ -107,7 +109,8 @@ is released on its own tags.
 - `RequestIDSource` — the `func(*http.Request) string` `go-web-sdk`'s
   `middleware.WithIDSource` takes, returning the request's current trace id or `""` to decline.
 
-[Unreleased]: https://github.com/standards-lab/go-observability/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/standards-lab/go-observability/compare/v0.5.0...HEAD
+[v0.5.0]: https://github.com/standards-lab/go-observability/compare/v0.4.0...v0.5.0
 [v0.4.0]: https://github.com/standards-lab/go-observability/compare/v0.3.0...v0.4.0
 [v0.3.0]: https://github.com/standards-lab/go-observability/compare/v0.2.0...v0.3.0
 [v0.2.0]: https://github.com/standards-lab/go-observability/compare/v0.1.0...v0.2.0
