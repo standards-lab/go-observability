@@ -53,11 +53,11 @@
 // histogram. Following otelhttp's defaults, its metrics carry no
 // server.address or server.port, and it records the request and response
 // body-size histograms only when otelhttp's OTEL_GO_X_HTTP_METRICS_OPTIN
-// environment variable lists them. It resolves its tracer and meter provider from the otel
-// globals rather than taking them as parameters, which is safe to construct
-// before [Telemetry.Start] installs the real ones: the pre-installation
-// globals are delegating proxies that route to the real providers the
-// moment Start installs them.
+// environment variable lists them. It resolves its tracer and meter
+// provider from the otel globals rather than taking them as parameters,
+// which is safe to construct before [Telemetry.Start] installs the real
+// ones: the pre-installation globals are delegating proxies that route to
+// the real providers the moment Start installs them.
 //
 // # Request-ID source
 //
