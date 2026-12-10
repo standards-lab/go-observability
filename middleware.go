@@ -10,8 +10,11 @@ import (
 // configured from cfg. The handler it wraps runs inside a server span that
 // carries the HTTP semantic-convention attributes, continues the trace an
 // incoming traceparent header names, and records the request-duration
-// histogram; the wrapped handler sees the span in the request context, so a
-// logger built on [NewTraceHandler] correlates its records with it.
+// histogram. The metrics carry no server.address or server.port, and the
+// request and response body-size histograms are recorded only when otelhttp's
+// OTEL_GO_X_HTTP_METRICS_OPTIN environment variable lists them. The wrapped
+// handler sees the span in the request context, so a logger built on
+// [NewTraceHandler] correlates its records with it.
 //
 // The operation name otelhttp takes is cfg.ResourceAttributes["service.name"]
 // when set and empty otherwise. Under otelhttp's default span-name formatter
