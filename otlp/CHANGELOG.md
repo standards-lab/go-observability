@@ -7,12 +7,18 @@ covers this sub-module only; the base module keeps its own.
 
 ## [Unreleased]
 
+## [v0.5.0] - 2026-12-10
+
 ### Changed
 
-- **Breaking:** The `go-core` requirement is v0.14.0, which pulls go-core's v0.13.0 break into an
-  importer's build: `EventKind.Raise` takes a trailing `event.RaiseOptions`, and a raise with no
-  extension attributes passes `event.RaiseOptions{}`. The exporters' code is unchanged; they do
-  not raise events.
+- **Breaking:** The `go-observability` requirement is v0.5.0, whose middleware follows otelhttp
+  v0.73.0's metric defaults: no `server.address` or `server.port` on server metrics, and the
+  body-size histograms only when `OTEL_GO_X_HTTP_METRICS_OPTIN` lists them.
+- **Breaking:** The indirect `go-core` requirement is v0.15.0, which pulls go-core's v0.13.0 break
+  into an importer's build: `EventKind.Raise` takes a trailing `event.RaiseOptions`, and a raise
+  with no extension attributes passes `event.RaiseOptions{}`; its v0.15.0 adds
+  `event.EncodeJSON` and `event.DecodeJSON`. The exporters' code is unchanged; they do not raise
+  events.
 - The `otlptracegrpc` and `otlpmetricgrpc` requirements are v1.48.0 (was v1.47.0), with `otel/sdk`
   and `otel/sdk/metric` at v1.48.0, `go.opentelemetry.io/proto/otlp` at v1.12.0 (was v1.11.1),
   and `google.golang.org/grpc` at v1.85.1 (was v1.85.0). The exporters drop a `Config.Headers`
@@ -71,7 +77,8 @@ The first release of the gRPC OTLP exporters, against `github.com/standards-lab/
   which nothing secures with TLS. TLS support is deferred until a deployed or managed backend
   needs it. Both dial lazily, so construction never blocks on a collector that isn't up yet.
 
-[Unreleased]: https://github.com/standards-lab/go-observability/compare/otlp/v0.4.0...HEAD
+[Unreleased]: https://github.com/standards-lab/go-observability/compare/otlp/v0.5.0...HEAD
+[v0.5.0]: https://github.com/standards-lab/go-observability/compare/otlp/v0.4.0...otlp/v0.5.0
 [v0.4.0]: https://github.com/standards-lab/go-observability/compare/otlp/v0.3.0...otlp/v0.4.0
 [v0.3.0]: https://github.com/standards-lab/go-observability/compare/otlp/v0.2.0...otlp/v0.3.0
 [v0.2.0]: https://github.com/standards-lab/go-observability/compare/otlp/v0.1.0...otlp/v0.2.0
