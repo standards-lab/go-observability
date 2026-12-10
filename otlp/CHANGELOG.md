@@ -13,6 +13,14 @@ covers this sub-module only; the base module keeps its own.
   importer's build: `EventKind.Raise` takes a trailing `event.RaiseOptions`, and a raise with no
   extension attributes passes `event.RaiseOptions{}`. The exporters' code is unchanged; they do
   not raise events.
+- The `otlptracegrpc` and `otlpmetricgrpc` requirements are v1.48.0 (was v1.47.0), with `otel/sdk`
+  and `otel/sdk/metric` at v1.48.0, `go.opentelemetry.io/proto/otlp` at v1.12.0 (was v1.11.1),
+  and `google.golang.org/grpc` at v1.85.1 (was v1.85.0). The exporters drop a `Config.Headers`
+  entry whose name gRPC metadata does not accept, reporting it through the otel error handler.
+  v1.48.0's change to the endpoint and insecure environment variables does not reach them: they
+  set the endpoint and plaintext transport in code, which takes precedence.
+- The indirect `otelhttp` requirement is v0.73.0 (was v0.72.0), so an importer's build carries the
+  base module's middleware with otelhttp v0.73.0's metric defaults.
 - The exporters' tests sit in `otlp/test/` as an external test package. No exported API
   changes.
 

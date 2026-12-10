@@ -9,7 +9,15 @@ module only; the `otlp` sub-module keeps its own.
 
 ### Changed
 
-- **Breaking:** The `go-core` requirement is v0.14.0, which pulls go-core's v0.13.0 break into an
+- **Breaking:** The `otelhttp` requirement is v0.73.0 (was v0.72.0), and `NewMiddleware` follows
+  its defaults. Server metrics no longer carry `server.address` or `server.port`, which v0.72.0
+  took from the client-supplied `Host` header, and the `http.server.request.body.size` and
+  `http.server.response.body.size` histograms are recorded only when otelhttp's
+  `OTEL_GO_X_HTTP_METRICS_OPTIN` environment variable lists them, comma-separated. `Config` is
+  unchanged.
+- The `otel`, `otel/trace`, `otel/sdk`, and `otel/sdk/metric` requirements are v1.48.0 (was
+  v1.47.0).
+- **Breaking:** The `go-core` requirement is v0.15.0, which pulls go-core's v0.13.0 break into an
   importer's build: `EventKind.Raise` takes a trailing `event.RaiseOptions`, and a raise with no
   extension attributes passes `event.RaiseOptions{}`. This module's code is unchanged; it does not
   raise events.
